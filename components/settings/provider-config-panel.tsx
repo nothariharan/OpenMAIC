@@ -348,7 +348,8 @@ export function ProviderConfigPanel({ view, apply, entry }: ServicePanelProps) {
                   {t('settings.reset')}
                 </Button>
               ) : null}
-              {registry?.supportsModelDiscovery !== false && (
+              {registry?.supportsModelDiscovery !== false &&
+              entry.preset?.supportsModelDiscovery !== false ? (
                 <Button
                   variant="outline"
                   size="sm"
@@ -363,7 +364,7 @@ export function ProviderConfigPanel({ view, apply, entry }: ServicePanelProps) {
                   )}
                   {t('settings.fetchModels')}
                 </Button>
-              )}
+              ) : null}
               <Button
                 variant="outline"
                 size="sm"

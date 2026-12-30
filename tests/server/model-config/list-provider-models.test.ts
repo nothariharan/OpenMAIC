@@ -249,6 +249,27 @@ describe('the models of a saved provider', () => {
     });
   });
 
+  it('does not probe a preset whose endpoint has no model list', async () => {
+    setWorkspaceLayerLoaderForTests(async () => ({
+      source: 'workspace',
+      config: { providers: { mine: { preset: 'volcengine-ark', apiKey: 'ark-test' } } },
+    }));
+
+    const res = await listModels('mine');
+
+    expect({ status: res.status, json: await res.json() }).toEqual({
+      status: 404,
+      json: {
+        error: {
+          code: 'PROVIDER_NOT_FOUND',
+          message: 'This provider does not expose a model list',
+        },
+      },
+    });
+    expect(mocks.promisesLookup).not.toHaveBeenCalled();
+    expect(mocks.callbackLookup).not.toHaveBeenCalled();
+  });
+
   it('refuses a saved base URL host that rebinds to loopback between validation and connect', async () => {
     const trap = await answering(200, '{"data":[{"id":"internal"}]}');
 

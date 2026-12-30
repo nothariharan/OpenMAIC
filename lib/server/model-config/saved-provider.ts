@@ -87,13 +87,14 @@ export function savedProviderResponse(error: unknown, what: string): Response | 
 export async function savedChatEndpoint(
   workspaceId: string | null,
   providerId: string,
-): Promise<{ registryId: string; baseUrl?: string; apiKey: string }> {
+): Promise<{ presetId: string; registryId: string; baseUrl?: string; apiKey: string }> {
   const target = await savedProviderTarget(providerId, 'chat', workspaceId, {
     workspaceOnly: true,
     providerOnly: true,
   });
   const registered = getProvider(target.registryId as ProviderId);
   return {
+    presetId: target.presetId,
     registryId: target.registryId,
     baseUrl: target.baseUrl ?? registered?.defaultBaseUrl,
     apiKey: target.apiKey ?? '',
